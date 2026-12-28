@@ -1,0 +1,44 @@
+{
+  "blacklist_companies": [
+    {
+      "name": "Howden",
+      "aliases": [
+        "Howden Group",
+        "Howden Group Holdings",
+        "Howden Broking",
+        "Howden Broking Group",
+        "Howden Insurance",
+        "Howden Re"
+      ],
+      "reason": "Current employer"
+    }
+  ],
+  "excluded_title_patterns": [
+    "senior data scientist",
+    "principal data scientist",
+    "staff data scientist",
+    "lead data scientist",
+    "head of data science",
+    "senior data science",
+    "senior machine learning",
+    "principal machine learning",
+    "staff machine learning",
+    "lead machine learning",
+    "senior ml engineer",
+    "senior ml scientist",
+    "principal ml",
+    "staff ml"
+  ],
+  "target_markets": [
+    {
+      "country": "GB",
+      "name": "United Kingdom",
+      "notes": "Home market. Right to work: Yes. Sponsorship: No."
+    },
+    {
+      "country": "CH",
+      "name": "Switzerland",
+      "notes": "Added 2026-12-28. English-language roles only (any canton); user is a UK national with no Swiss/EU right to work, so only apply where the employer sponsors a permit. Right to work: No. Sponsorship: Yes. Languages: English native, German/French/Italian none."
+    }
+  ]
+}

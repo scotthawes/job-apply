@@ -1,0 +1,9 @@
+data/
+packets/
+*.sqlite
+*.sqlite-*
+__pycache__/
+*.pyc
+.env
+.DS_Store
+config/answer_bank.json

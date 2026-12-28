@@ -1,0 +1,563 @@
+{
+  "last_reviewed": "2026-12-28",
+  "instructions": "Values with confirmed=false, or value null, are deliberately marked for review. Never submit an application until the user has approved every NEEDS_REVIEW field. Do not add guessed answers here without checking the underlying source.",
+  "fields": [
+    {
+      "key": "first_name",
+      "value": "YourFirstName",
+      "confirmed": true,
+      "aliases": [
+        "first name",
+        "given name",
+        "forename",
+        "first"
+      ]
+    },
+    {
+      "key": "last_name",
+      "value": "YourLastName",
+      "confirmed": true,
+      "aliases": [
+        "last name",
+        "surname",
+        "family name",
+        "last"
+      ]
+    },
+    {
+      "key": "full_name",
+      "value": "Your Full Name",
+      "confirmed": true,
+      "aliases": [
+        "full name",
+        "applicant name",
+        "your full name"
+      ]
+    },
+    {
+      "key": "email",
+      "value": "you@example.com",
+      "confirmed": true,
+      "aliases": [
+        "email",
+        "email address",
+        "e-mail",
+        "e-mail address"
+      ]
+    },
+    {
+      "key": "phone",
+      "value": "+44 7000 000000",
+      "confirmed": true,
+      "aliases": [
+        "phone",
+        "phone number",
+        "mobile",
+        "mobile phone",
+        "mobile phone number",
+        "telephone",
+        "telephone number"
+      ]
+    },
+    {
+      "key": "phone_country_code",
+      "value": "United Kingdom (+44)",
+      "confirmed": false,
+      "aliases": [
+        "phone country code",
+        "country code"
+      ],
+      "notes": "Confirm the exact dropdown label LinkedIn shows for the UK option."
+    },
+    {
+      "key": "city",
+      "value": "Your City",
+      "confirmed": true,
+      "aliases": [
+        "city",
+        "location (city)",
+        "town"
+      ]
+    },
+    {
+      "key": "location",
+      "value": "Your City, Country",
+      "confirmed": false,
+      "aliases": [
+        "location",
+        "current location",
+        "where are you based"
+      ],
+      "notes": "Typeahead: use only a suggestion LinkedIn actually offers for Bristol. Still the correct answer for Swiss roles \u2014 current location, not target location."
+    },
+    {
+      "key": "country",
+      "value": "United Kingdom",
+      "confirmed": true,
+      "aliases": [
+        "country",
+        "country of residence"
+      ]
+    },
+    {
+      "key": "linkedin_url",
+      "value": "https://www.linkedin.com/in/your-name/",
+      "confirmed": true,
+      "aliases": [
+        "linkedin",
+        "linkedin profile",
+        "linkedin url",
+        "linkedin profile url"
+      ]
+    },
+    {
+      "key": "github_url",
+      "value": "https://github.com/your-username",
+      "confirmed": true,
+      "aliases": [
+        "github",
+        "github url",
+        "github profile"
+      ]
+    },
+    {
+      "key": "website",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "website",
+        "portfolio",
+        "personal website",
+        "portfolio url"
+      ],
+      "notes": "No portfolio URL recorded in the CV."
+    },
+    {
+      "key": "current_company",
+      "value": "Example Employer",
+      "confirmed": true,
+      "aliases": [
+        "current company",
+        "current employer",
+        "employer"
+      ]
+    },
+    {
+      "key": "current_title",
+      "value": "Example Title",
+      "confirmed": true,
+      "aliases": [
+        "current title",
+        "current job title",
+        "job title",
+        "current role"
+      ]
+    },
+    {
+      "key": "years_data_engineering",
+      "value": "3",
+      "confirmed": true,
+      "aliases": [
+        "years of data engineering experience",
+        "years data engineering",
+        "years of data experience",
+        "how many years of work experience do you have with data engineering"
+      ]
+    },
+    {
+      "key": "years_financial_services",
+      "value": "5",
+      "confirmed": true,
+      "aliases": [
+        "years in financial services",
+        "years financial services experience",
+        "financial services experience"
+      ]
+    },
+    {
+      "key": "years_experience_total",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "years of experience",
+        "total years of experience",
+        "years experience",
+        "total experience"
+      ],
+      "notes": "Ambiguous: CV states 3 years in data engineering and 5 years in financial services. Confirm what number to use."
+    },
+    {
+      "key": "education_level",
+      "value": "Bachelor's degree",
+      "confirmed": true,
+      "aliases": [
+        "highest level of education",
+        "highest education",
+        "education level",
+        "highest qualification"
+      ]
+    },
+    {
+      "key": "university",
+      "value": "Example University",
+      "confirmed": true,
+      "aliases": [
+        "university",
+        "school",
+        "institution",
+        "college"
+      ]
+    },
+    {
+      "key": "degree",
+      "value": "BSc Example (2:1)",
+      "confirmed": true,
+      "aliases": [
+        "degree",
+        "qualification",
+        "major",
+        "field of study"
+      ]
+    },
+    {
+      "key": "graduation_year",
+      "value": "2021",
+      "confirmed": true,
+      "aliases": [
+        "graduation year",
+        "year graduated",
+        "end year"
+      ]
+    },
+    {
+      "key": "certifications",
+      "value": "Example certification",
+      "confirmed": true,
+      "aliases": [
+        "certifications",
+        "professional certifications",
+        "licences",
+        "licenses"
+      ]
+    },
+    {
+      "key": "right_to_work_uk",
+      "value": "Yes",
+      "confirmed": true,
+      "aliases": [
+        "authorised to work",
+        "authorized to work",
+        "right to work",
+        "legally entitled to work",
+        "work authorisation",
+        "work authorization",
+        "are you legally authorized to work in united kingdom",
+        "are you legally authorised to work in united kingdom",
+        "work permit",
+        "hold a work permit",
+        "swiss work permit",
+        "eu work permit",
+        "permit to work"
+      ],
+      "notes": "Authorised to work in the UK. This entry is location-dependent: see by_country.",
+      "by_country": {
+        "CH": {
+          "value": "No",
+          "confirmed": true,
+          "notes": "UK national with no Swiss or EU right to work; a Swiss employer must sponsor a permit (confirmed 2026-12-28)."
+        }
+      }
+    },
+    {
+      "key": "visa_sponsorship_required",
+      "value": "No",
+      "confirmed": true,
+      "aliases": [
+        "require sponsorship",
+        "need sponsorship",
+        "visa sponsorship",
+        "sponsorship"
+      ],
+      "notes": "No sponsorship required for roles in the UK. This entry is location-dependent: see by_country.",
+      "by_country": {
+        "CH": {
+          "value": "Yes",
+          "confirmed": true,
+          "notes": "UK national: a Swiss role requires a permit, so sponsorship is required (confirmed 2026-12-28)."
+        }
+      }
+    },
+    {
+      "key": "language_english",
+      "value": "Native",
+      "confirmed": true,
+      "aliases": [
+        "english language",
+        "english proficiency",
+        "level of english",
+        "language english"
+      ],
+      "notes": "Native English speaker (confirmed 2026-12-28). If options differ from 'Native', pick the closest truthful one and show it for approval."
+    },
+    {
+      "key": "language_german",
+      "value": "None",
+      "confirmed": true,
+      "aliases": [
+        "german language",
+        "german proficiency",
+        "level of german",
+        "language german"
+      ],
+      "notes": "User stated English only (confirmed 2026-12-28)."
+    },
+    {
+      "key": "language_french",
+      "value": "None",
+      "confirmed": true,
+      "aliases": [
+        "french language",
+        "french proficiency",
+        "level of french",
+        "language french"
+      ],
+      "notes": "User stated English only (confirmed 2026-12-28)."
+    },
+    {
+      "key": "language_italian",
+      "value": "None",
+      "confirmed": true,
+      "aliases": [
+        "italian language",
+        "italian proficiency",
+        "level of italian",
+        "language italian"
+      ],
+      "notes": "User stated English only (confirmed 2026-12-28)."
+    },
+    {
+      "key": "salary_expectation",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "salary expectation",
+        "expected salary",
+        "salary requirements",
+        "desired salary",
+        "compensation expectation"
+      ],
+      "notes": "Confirm the figure/range and whether to state it or negotiate. For Swiss roles state the expectation in CHF, not GBP; do not convert a GBP figure silently."
+    },
+    {
+      "key": "notice_period",
+      "value": "3 months",
+      "confirmed": true,
+      "aliases": [
+        "notice period",
+        "notice"
+      ],
+      "notes": "Confirmed by user for Smarkets Ashby application, 2026-12-28."
+    },
+    {
+      "key": "earliest_start_date",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "start date",
+        "available to start",
+        "availability",
+        "earliest start",
+        "when can you start"
+      ],
+      "notes": "Confirm earliest start date."
+    },
+    {
+      "key": "willing_to_relocate",
+      "value": "Yes",
+      "confirmed": true,
+      "aliases": [
+        "willing to relocate",
+        "open to relocation",
+        "willing to move",
+        "relocate for this role",
+        "willing to relocate to"
+      ],
+      "notes": "Willing to relocate, including to Switzerland; notice period applies and relocation terms are to be discussed (confirmed 2026-12-28). Any question about a relocation package, timeline or start date still needs review."
+    },
+    {
+      "key": "remote_preference",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "remote work",
+        "work from home",
+        "hybrid",
+        "onsite preference",
+        "remote preference"
+      ],
+      "notes": "Confirm preference."
+    },
+    {
+      "key": "driving_licence",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "driving licence",
+        "driving license",
+        "driver's license",
+        "full uk driving"
+      ],
+      "notes": "Confirm yes/no."
+    },
+    {
+      "key": "pronouns",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "pronouns"
+      ],
+      "notes": "Confirm whether to provide and what value."
+    },
+    {
+      "key": "how_did_you_hear",
+      "value": "LinkedIn",
+      "confirmed": true,
+      "aliases": [
+        "how did you hear",
+        "heard about",
+        "source"
+      ]
+    },
+    {
+      "key": "cover_letter",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "cover letter",
+        "covering letter",
+        "message to hiring manager"
+      ],
+      "notes": "Draft only after reading the job description; user must approve before submission."
+    },
+    {
+      "key": "why_this_role",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "why this role",
+        "why are you interested",
+        "why do you want",
+        "motivation"
+      ],
+      "notes": "Draft only after reading the job description; user must approve before submission."
+    },
+    {
+      "key": "references",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "references",
+        "reference contact"
+      ],
+      "notes": "Confirm wording or provide contacts."
+    },
+    {
+      "key": "consent",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "consent",
+        "privacy",
+        "terms and conditions",
+        "agree to"
+      ],
+      "notes": "Never auto-accept legal consent or privacy terms; user must approve."
+    },
+    {
+      "key": "gender",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "gender",
+        "sex"
+      ],
+      "notes": "Equal-opportunity question; leave to user."
+    },
+    {
+      "key": "ethnicity",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "ethnicity",
+        "race"
+      ],
+      "notes": "Equal-opportunity question; leave to user."
+    },
+    {
+      "key": "disability",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "disability",
+        "disabled"
+      ],
+      "notes": "Equal-opportunity question; leave to user."
+    },
+    {
+      "key": "veteran_status",
+      "value": null,
+      "confirmed": false,
+      "aliases": [
+        "veteran",
+        "armed forces"
+      ],
+      "notes": "Equal-opportunity question; leave to user."
+    },
+    {
+      "key": "python_years",
+      "value": "2",
+      "confirmed": true,
+      "aliases": [
+        "how many years of work experience do you have with python programming language",
+        "how many years of work experience do you have with pyth programming language"
+      ],
+      "notes": "Confirmed by user 2026-12-28."
+    },
+    {
+      "key": "sql_years",
+      "value": "4",
+      "confirmed": true,
+      "aliases": [
+        "how many years of work experience do you have with sql"
+      ],
+      "notes": "Confirmed by user 2026-12-28."
+    },
+    {
+      "key": "data_pipeline_years",
+      "value": "3",
+      "confirmed": true,
+      "aliases": [
+        "how many years of work experience do you have with data pipelines"
+      ],
+      "notes": "Confirmed by user 2026-12-28."
+    },
+    {
+      "key": "databricks_years",
+      "value": "0",
+      "confirmed": true,
+      "aliases": [
+        "how many years of work experience do you have with azure databricks"
+      ],
+      "notes": "Confirmed by user 2026-12-28: Databricks is research/evaluation only, 0 production years."
+    },
+    {
+      "key": "snowflake_years",
+      "value": "0",
+      "confirmed": true,
+      "aliases": [
+        "how many years of work experience do you have with snowflake"
+      ],
+      "notes": "Confirmed by user 2026-12-28: no Snowflake experience claimed."
+    }
+  ]
+}
