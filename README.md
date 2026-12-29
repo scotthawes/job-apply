@@ -56,6 +56,13 @@ python3 scripts/tracker.py list
 python3 scripts/tracker.py check --job-id 1234567890
 ```
 
+## Workflow
+
+See [`docs/workflow.md`](docs/workflow.md) for the full procedure: preflight
+session check, per-job flow, batch mode, unattended mode (blanket approval,
+skip-when-unsure, failure circuit breaker), tracker reconciliation, and
+external ATS handling. The guardrail logic lives in `scripts/batch_guard.py`.
+
 ## Approval rule
 
 The wrapper never calls `submit_easy_apply` itself. The OpenCode skill:

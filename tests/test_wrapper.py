@@ -273,6 +273,39 @@ class TitleExclusionTests(unittest.TestCase):
             self.assertIsNone(match_title_exclusion(title, self.prefs), title)
 
 
+class BatchGuardTests(unittest.TestCase):
+    def test_preflight_allows_stored_ready_session(self):
+        from batch_guard import preflight_ok
+
+        status = {"session": {"stored": True, "profile": True, "cookies": True}, "setup": "ready", "account_restricted": False}
+        self.assertTrue(preflight_ok(status))
+
+    def test_preflight_blocks_missing_or_restricted_session(self):
+        from batch_guard import preflight_ok
+
+        base = {"session": {"stored": True, "profile": True, "cookies": True}, "setup": "ready", "account_restricted": False}
+        for broken in [
+            {**base, "session": {"stored": False, "profile": True, "cookies": True}},
+            {**base, "session": {"stored": True, "profile": False, "cookies": True}},
+            {**base, "session": {"stored": True, "profile": True, "cookies": False}},
+            {**base, "setup": "downloading"},
+            {**base, "account_restricted": True},
+            {},
+        ]:
+            self.assertFalse(preflight_ok(broken), broken)
+
+    def test_circuit_opens_after_consecutive_failures_and_success_resets(self):
+        from batch_guard import circuit_open
+
+        self.assertFalse(circuit_open([]))
+        self.assertFalse(circuit_open(["success", "unknown", "unknown", "unknown", "unknown"]))
+        self.assertTrue(circuit_open(["unknown"] * 5))
+        self.assertFalse(circuit_open(["unknown"] * 4 + ["success"] + ["unknown"] * 4))
+        self.assertTrue(circuit_open(["unknown"] * 4 + ["success"] + ["unknown"] * 5))
+        # Skips (deliberate, answered) do not reset the failure streak.
+        self.assertTrue(circuit_open(["unknown"] * 4 + ["skipped"] + ["unknown"]))
+
+
 class TrackerSmokeTest(unittest.TestCase):
     def test_sqlite_add_check_update(self):
         import subprocess
