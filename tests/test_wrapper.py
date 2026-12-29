@@ -273,23 +273,27 @@ class TitleExclusionTests(unittest.TestCase):
             self.assertIsNone(match_title_exclusion(title, self.prefs), title)
 
 
+READY_STATUS = {"session": {"stored": True, "profile": True, "cookies": True}, "setup": "ready", "account_restricted": False}
+
+
 class BatchGuardTests(unittest.TestCase):
     def test_preflight_allows_stored_ready_session(self):
         from batch_guard import preflight_ok
 
-        status = {"session": {"stored": True, "profile": True, "cookies": True}, "setup": "ready", "account_restricted": False}
-        self.assertTrue(preflight_ok(status))
+        self.assertTrue(preflight_ok(READY_STATUS))
 
     def test_preflight_blocks_missing_or_restricted_session(self):
         from batch_guard import preflight_ok
 
-        base = {"session": {"stored": True, "profile": True, "cookies": True}, "setup": "ready", "account_restricted": False}
         for broken in [
-            {**base, "session": {"stored": False, "profile": True, "cookies": True}},
-            {**base, "session": {"stored": True, "profile": False, "cookies": True}},
-            {**base, "session": {"stored": True, "profile": True, "cookies": False}},
-            {**base, "setup": "downloading"},
-            {**base, "account_restricted": True},
+            {**READY_STATUS, "session": {"stored": False, "profile": True, "cookies": True}},
+            {**READY_STATUS, "session": {"stored": True, "profile": False, "cookies": True}},
+            {**READY_STATUS, "session": {"stored": True, "profile": True, "cookies": False}},
+            {**READY_STATUS, "setup": "downloading"},
+            {**READY_STATUS, "account_restricted": True},
+            # Fails closed on missing/malformed fields rather than throwing.
+            {k: v for k, v in READY_STATUS.items() if k != "account_restricted"},
+            {**READY_STATUS, "session": True},
             {},
         ]:
             self.assertFalse(preflight_ok(broken), broken)
@@ -302,8 +306,24 @@ class BatchGuardTests(unittest.TestCase):
         self.assertTrue(circuit_open(["unknown"] * 5))
         self.assertFalse(circuit_open(["unknown"] * 4 + ["success"] + ["unknown"] * 4))
         self.assertTrue(circuit_open(["unknown"] * 4 + ["success"] + ["unknown"] * 5))
+        # Only the trailing streak matters: a later success closes the circuit.
+        self.assertFalse(circuit_open(["unknown"] * 5 + ["success"]))
         # Skips (deliberate, answered) do not reset the failure streak.
         self.assertTrue(circuit_open(["unknown"] * 4 + ["skipped"] + ["unknown"]))
+
+    def test_preflight_cli_exit_codes(self):
+        import subprocess
+
+        guard = str(ROOT / "scripts" / "batch_guard.py")
+        with tempfile.TemporaryDirectory() as td:
+            good = Path(td) / "good.json"
+            good.write_text(json.dumps(READY_STATUS), encoding="utf-8")
+            r = subprocess.run([sys.executable, guard, "preflight", str(good)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            bad = Path(td) / "bad.json"
+            bad.write_text(json.dumps({}), encoding="utf-8")
+            r = subprocess.run([sys.executable, guard, "preflight", str(bad)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 3)
 
 
 class TrackerSmokeTest(unittest.TestCase):

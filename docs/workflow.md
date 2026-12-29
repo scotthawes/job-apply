@@ -56,8 +56,10 @@ Only when the user explicitly grants blanket approval for a named batch:
 - **Skip when unsure**: unknown/free-text/salary/consent/clearance/location
   answers, mismatched CV variant, stale profile prefill, closed/unknown
   postings. Record each skip with a reason the user can unblock on return.
-- **Circuit breaker** (`scripts/batch_guard.py:circuit_open`): after 5
-  consecutive `unknown`/`error`/`browser_stopped` outcomes, stop the batch.
+- **Circuit breaker** (`scripts/batch_guard.py:circuit_open`): after
+  `DEFAULT_THRESHOLD` (currently 5) consecutive
+  `unknown`/`error`/`browser_stopped` outcomes, stop the batch. The guard
+  is also runnable as a CLI: `python3 scripts/batch_guard.py preflight <status.json>`.
   Deliberate skips do not reset the streak; only a confirmed success does.
 - Stop immediately on captcha, verification, rate limit, blacklist hit, or
   account restriction.

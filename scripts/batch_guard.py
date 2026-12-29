@@ -25,25 +25,31 @@ def preflight_ok(status: dict) -> bool:
     Expects the shape returned by the LinkedIn MCP ``get_session_status``
     tool: ``{"session": {"stored": bool, "profile": bool, "cookies": bool},
     "setup": "ready", "account_restricted": bool, ...}``.
+
+    Fails closed: any missing/malformed field (including a missing
+    ``account_restricted``) is blocked, never an exception.
     """
     if not isinstance(status, dict):
         return False
-    session = status.get("session") or {}
-    if not (session.get("stored") and session.get("profile") and session.get("cookies")):
+    session = status.get("session")
+    if not isinstance(session, dict):
+        return False
+    if not (session.get("stored") is True and session.get("profile") is True and session.get("cookies") is True):
         return False
     if status.get("setup") != "ready":
         return False
-    if status.get("account_restricted"):
+    if status.get("account_restricted") is not False:
         return False
     return True
 
 
 def circuit_open(events: list[str], threshold: int = DEFAULT_THRESHOLD) -> bool:
-    """True once `threshold` consecutive failure events have occurred.
+    """True when the trailing failure streak has reached `threshold`.
 
     Event kinds: ``success`` resets the streak; ``unknown`` / ``error`` /
     ``browser_stopped`` increment it; anything else (e.g. ``skipped``)
-    leaves it unchanged.
+    leaves it unchanged. Only the trailing streak matters: a success after
+    a failure run closes the circuit again.
     """
     streak = 0
     for event in events:
@@ -51,6 +57,29 @@ def circuit_open(events: list[str], threshold: int = DEFAULT_THRESHOLD) -> bool:
             streak = 0
         elif event in FAILURE_KINDS:
             streak += 1
-            if streak >= threshold:
-                return True
-    return False
+    return streak >= threshold
+
+
+def main() -> int:
+    """CLI: `batch_guard.py preflight <status.json>` — exit 0 ok, 3 blocked."""
+    import json
+    import sys
+    from pathlib import Path
+
+    if len(sys.argv) != 3 or sys.argv[1] != "preflight":
+        print("usage: batch_guard.py preflight <status.json>", file=sys.stderr)
+        return 2
+    try:
+        status = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    except Exception as exc:  # unreadable status file fails closed
+        print(f"BLOCKED: cannot read session status: {exc}")
+        return 3
+    if preflight_ok(status):
+        print("OK: LinkedIn session preflight passed.")
+        return 0
+    print("BLOCKED: LinkedIn session preflight failed; re-login before batching.")
+    return 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
