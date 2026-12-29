@@ -50,7 +50,7 @@ class AnswerBedTests(unittest.TestCase):
         # Clean checkout (CI): build the minimal bank these tests assert on
         # from the sanitized example, restoring the expected test values.
         example = json.loads((ROOT / "config" / "answer_bank.example.json").read_text(encoding="utf-8"))
-        values = {"first_name": "Scott", "email": "scottlhawes@gmail.com"}
+        values = {"first_name": "Scott", "email": "scottlhawes@gmail.com", "right_to_work_uk": "Yes"}
         for field in example["fields"]:
             if field["key"] in values:
                 field["value"] = values[field["key"]]
@@ -88,7 +88,9 @@ class AnswerBedTests(unittest.TestCase):
         # The label names its own country, so it resolves even though the job
         # record carries no location.
         packet = build_packet({"job_id": "1", "title": "Data Scientist", "company": "Acme"}, cv, form, self.bank, {})
-        self.assertTrue(packet["ready"])
+        # `ready` also requires the local CV PDF to exist (absent in CI);
+        # the resolution behaviour under test is that nothing needs review.
+        self.assertEqual(packet["needs_review"], [])
         self.assertEqual(packet["answers"]["First name"], "Scott")
         self.assertEqual(packet["answers"]["Authorized to work in the UK?"], "Yes")
         self.assertEqual(packet["answers"]["Upload resume"], cv["pdf"])
@@ -100,7 +102,7 @@ class AnswerBedTests(unittest.TestCase):
             self.bank,
             {"Authorized to work in the UK?": "Yes"},
         )
-        self.assertTrue(packet2["ready"])
+        self.assertEqual(packet2["needs_review"], [])
         self.assertEqual(packet2["answers"]["Authorized to work in the UK?"], "Yes")
 
     def test_country_scoped_answers(self):
@@ -160,7 +162,7 @@ class AnswerBedTests(unittest.TestCase):
         # "Native" resolves to LinkedIn's own closest option, "Native or bilingual".
         self.assertEqual(packet["answers"]["English language"], "Native or bilingual")
         self.assertEqual(packet["answers"]["German language"], "None")
-        self.assertTrue(packet["ready"])
+        self.assertEqual(packet["needs_review"], [])
 
     def test_parse_steps(self):
         self.assertEqual(len(parse_steps({"form": {"steps": [{"fields": []}]}})), 1)
@@ -239,7 +241,9 @@ class BatchPrepareTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             summary = json.loads(out_path.read_text(encoding="utf-8"))
             statuses_111 = [j["status"] for j in summary["jobs"] if j["job_id"] == "111"]
-            self.assertEqual(statuses_111, ["ready", "duplicate_in_batch"])
+            # Packet readiness also requires the local CV PDF, absent in CI.
+            expected_first = "ready" if Path("/Users/Scott/cv/pdf/scott-hawes-ml.pdf").exists() else "needs_review"
+            self.assertEqual(statuses_111, [expected_first, "duplicate_in_batch"])
             by_id = {j["job_id"]: j for j in summary["jobs"] if j["job_id"] != "111"}
             self.assertEqual(by_id["222"]["status"], "blocked")
             self.assertEqual(by_id["333"]["status"], "needs_form")
