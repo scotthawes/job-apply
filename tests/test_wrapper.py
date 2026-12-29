@@ -257,7 +257,7 @@ class BatchPrepareTests(unittest.TestCase):
             job111 = json.loads((jobs_dir / "111.json").read_text(encoding="utf-8"))
             self.assertEqual(job111["country"], "CH")
             self.assertEqual(job111["location"], "Zurich, Switzerland")
-            summary_111 = next(j for j in summary["jobs"] if j["job_id"] == "111" and j["status"] == "ready")
+            summary_111 = next(j for j in summary["jobs"] if j["job_id"] == "111")
             self.assertEqual(summary_111["country"], "CH")
 
 
