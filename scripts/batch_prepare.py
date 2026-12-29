@@ -67,9 +67,9 @@ def load_manifest(path: Path) -> list[dict]:
     raise ValueError("manifest must be a JSON list or an object with a jobs list")
 
 
-def prepare(manifest_path: Path, data_dir: Path, packets_dir: Path, tracker_db: Path, leave_prefill: list[str]) -> dict:
+def prepare(manifest_path: Path, data_dir: Path, packets_dir: Path, tracker_db: Path, leave_prefill: list[str], answer_bank_path: Path | None = None) -> dict:
     prefs = load_preferences()
-    bank = load_answer_bank(ROOT / "config" / "answer_bank.json")
+    bank = load_answer_bank(answer_bank_path or ROOT / "config" / "answer_bank.json")
     config = load_variants()
     tracked = tracked_job_ids(tracker_db)
     jobs = load_manifest(manifest_path)
@@ -219,6 +219,7 @@ def main() -> int:
     parser.add_argument("--packets-dir", default=str(DEFAULT_PACKETS))
     parser.add_argument("--tracker-db", default=str(DEFAULT_TRACKER_DB))
     parser.add_argument("--leave-prefill", action="append", default=[], help="Exact form label to leave at LinkedIn prefill (repeatable)")
+    parser.add_argument("--answer-bank", help="Answer bank JSON path (default: config/answer_bank.json)")
     parser.add_argument("--output", help="Write summary JSON here (default stdout)")
     args = parser.parse_args()
 
@@ -228,6 +229,7 @@ def main() -> int:
         Path(args.packets_dir),
         Path(args.tracker_db),
         args.leave_prefill,
+        Path(args.answer_bank) if args.answer_bank else None,
     )
     out = json.dumps(result, indent=2, ensure_ascii=False)
     if args.output:
